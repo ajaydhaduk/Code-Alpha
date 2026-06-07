@@ -1,0 +1,12 @@
+<h2>Profile</h2>
+<input id="f" placeholder="User to follow">
+<button onclick="follow()">Follow</button>
+
+<script>
+let user=localStorage.getItem("user");
+function follow(){
+fetch("/follow",{method:"POST",headers:{'Content-Type':'application/json'},
+body:JSON.stringify({follower:user,following:f.value})})
+.then(()=>alert("Followed"));
+}
+</script>

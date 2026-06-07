@@ -1,0 +1,32 @@
+<h2>Your Cart</h2>
+<ul id="list"></ul>
+<button onclick="order()">Place Order</button>
+
+<script>
+let user = localStorage.getItem("user");
+if (!user) {
+  alert("Please login first");
+  window.location.href = "login.html";
+}
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let ul = document.getElementById("list");
+
+cart.forEach(i => {
+  ul.innerHTML += `<li>${i.name} - ₹${i.price}</li>`;
+});
+
+function order() {
+  cart.forEach(i => {
+    fetch("/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user, product: i.name, price: i.price })
+    });
+  });
+
+  localStorage.removeItem("cart");
+  alert("Order placed successfully");
+  window.location.href = "index.html";
+}
+</script>

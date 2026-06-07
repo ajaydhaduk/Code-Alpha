@@ -1,0 +1,14 @@
+<h2>Register</h2>
+<input id="u" placeholder="Username"><br>
+<input id="p" type="password" placeholder="Password"><br>
+<button onclick="reg()">Register</button>
+
+<script>
+function reg(){
+fetch("/register",{method:"POST",headers:{'Content-Type':'application/json'},
+body:JSON.stringify({username:u.value,password:p.value})})
+.then(r=>r.text()).then(t=>{
+  t=="registered"?location.href="login.html":alert("User exists");
+});
+}
+</script>

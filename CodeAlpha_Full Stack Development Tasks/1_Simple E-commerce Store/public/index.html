@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple E-commerce Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="register.html">Register</a>
+  <a href="login.html">Login</a>
+  <a href="cart.html">Cart</a>
+</nav>
+
+<h2>Products</h2>
+
+<div class="products" id="products"></div>
+
+<script>
+fetch("/products")
+.then(res => res.json())
+.then(data => {
+  let div = document.getElementById("products");
+  data.forEach(p => {
+    div.innerHTML += `
+      <div class="card">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <button onclick="add('${p.name}',${p.price})">Add to Cart</button>
+      </div>
+    `;
+  });
+});
+
+function add(name, price) {
+  let user = localStorage.getItem("user");
+  if (!user) {
+    alert("Please login first");
+    window.location.href = "login.html";
+    return;
+  }
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name, price });
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert("Added to cart");
+}
+</script>
+
+</body>
+</html>

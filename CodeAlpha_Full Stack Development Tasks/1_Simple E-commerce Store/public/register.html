@@ -1,0 +1,19 @@
+<h2>Register</h2>
+
+<input id="u" placeholder="Username"><br><br>
+<input id="p" type="password" placeholder="Password"><br><br>
+<button onclick="register()">Register</button>
+
+<script>
+function register() {
+  fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: u.value, password: p.value })
+  })
+  .then(() => {
+    alert("Registration successful");
+    window.location.href = "login.html";
+  });
+}
+</script>
